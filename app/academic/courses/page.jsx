@@ -1,13 +1,18 @@
 import CourseArchive from "@/components/CourseArchive";
 import LocalizedText from "@/components/LocalizedText";
 import { getCourses } from "@/lib/content/repository";
+import { courseTerms as localTerms } from "@/lib/courses";
+
+const notesByCode = new Map(
+  localTerms.flatMap(({ courses }) => courses.filter(c => c.notesUrl).map(c => [c.code, c.notesUrl]))
+);
 
 function groupCourses(courses) {
   const groups = new Map();
   for (const course of courses) {
     const term = course.term;
     if (!groups.has(term.id)) groups.set(term.id, { id: term.id, year: term.year, term: term.name, termZh: term.nameZh, courses: [] });
-    groups.get(term.id).courses.push(course);
+    groups.get(term.id).courses.push({ ...course, notesUrl: notesByCode.get(course.code) ?? course.notesUrl });
   }
   return [...groups.values()];
 }
