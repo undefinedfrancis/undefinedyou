@@ -1,5 +1,150 @@
 {
 	"Projects": [
-		{"show":true,"featured":true,"title":"铺记","desc":["一款面向小卖部的离线 Android 进销存应用，帮助经营者完成商品、库存与流水管理。","当前成熟版本为 Android v1.1.1，支持条码扫描、商品建档、入货出货、低库存提醒、流水查询，以及库存和进出货 CSV 导出。"],"year":"2026","preview":"","code":"https://github.com/jingle3083176110-ai/puji-inventory-app","thumbnail":"","images":[],"tech":["Android","Kotlin","Jetpack Compose","SQLite"],"slug":"puji","category":[9]}
+		{
+			"show": true,
+			"featured": true,
+			"title": "代代账本",
+			"desc": [
+				"给游戏代练和日常托管接单者用的账本。打开今天的任务，就能看到哪个账号还没打卡、哪笔委托该汇报、还有多少钱没收到。",
+				"同一个人委托了两个账号，一个每天跑图，另一个要在月底前攒够指定数量的道具。接单时，先把委托人、游戏账号和订单关联起来，再为每笔订单设好周期、任务和约定金额。",
+				"每天跑图，做完打一次卡。需要跨天积累的道具，则记下今天新增的数量。不同游戏的每日刷新时间不一样，代代账本按各自的时间划分一天，让凌晨完成的任务也能记到正确的周期。",
+				"到了汇报日，选定周期就能看到这段时间的打卡和累计进度。补上截图与说明，预览后导出成图片，直接发给委托人。下一期沿用同一套版式，进度换成新一期的记录。",
+				"收到定金时，只登记实际到账的金额和日期。尾款结清之前，差额一直留在待收里。月底回看时，可以分别核对接了多少单、实际收了多少钱，以及哪些订单还需要跟进。"
+			],
+			"year": "2026",
+			"preview": "https://daidai.undefinedyou.com/",
+			"code": "",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"Flutter",
+				"Dart",
+				"iOS",
+				"Android"
+			],
+			"slug": "daidai",
+			"category": [
+				9
+			]
+		},
+		{
+			"show": true,
+			"featured": true,
+			"title": "铺记",
+			"desc": [
+				"一款面向小卖部的离线 Android 进销存应用，帮助经营者完成商品、库存与流水管理。",
+				"当前成熟版本为 Android v1.1.1，支持条码扫描、商品建档、入货出货、低库存提醒、流水查询，以及库存和进出货 CSV 导出。"
+			],
+			"year": "2026",
+			"preview": "",
+			"code": "https://github.com/undefinedfrancis/puji-inventory-app",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"Android",
+				"Kotlin",
+				"Jetpack Compose",
+				"SQLite"
+			],
+			"slug": "puji",
+			"category": [
+				9
+			]
+		},
+		{
+			"show": true,
+			"featured": false,
+			"title": "TierLab",
+			"desc": [
+				"一间给游戏玩家和主播用的榜单工坊。把角色拖进不同梯队，排好阵容，就能导出一张适合分享的榜单。",
+				"做攻略时，可以先从图鉴里挑出角色，再按不同关卡搭配队伍。每款游戏的榜单和配队分开保存在本地，支持备份，下一次版本更新时可以直接在旧榜上调整。"
+			],
+			"year": "2026",
+			"preview": "https://tierlab.undefinedyou.com/",
+			"code": "",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"JavaScript",
+				"Web",
+				"Android WebView"
+			],
+			"slug": "tierlab",
+			"category": [
+				1
+			]
+		},
+		{
+			"show": true,
+			"featured": false,
+			"title": "ProofPad",
+			"desc": [
+				"为 iPad 和 iPhone 设计的数学笔记本。在同一份笔记中手写推导、排版公式、画函数图，再用设备上的符号计算引擎核对结果。",
+				"遇到一道积分题，可以先用 Apple Pencil 写下换元过程，再用 SymPy 检验原函数，或画出曲线观察变化。符号计算可离线运行，遇到难以理解的步骤还可以向 AI 助手提问。"
+			],
+			"year": "2026",
+			"preview": "",
+			"code": "",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"SwiftUI",
+				"PencilKit",
+				"TeX",
+				"SymPy"
+			],
+			"slug": "proofpad",
+			"category": [
+				2,
+				9
+			]
+		},
+		{
+			"show": true,
+			"featured": false,
+			"title": "笺",
+			"desc": [
+				"一款为 iPhone 设计的中文 Markdown 手记。点「起笔」写几行散文、一张清单或一段代码，停笔后自动保存到本机。",
+				"文稿按月编成目录，可以收藏，也可以用记得的半句话搜回旧稿。每篇手记都是 UTF-8 文本，能从「文件」导入，也能带到其他编辑器继续写。"
+			],
+			"year": "2026",
+			"preview": "",
+			"code": "",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"Swift",
+				"SwiftUI",
+				"Markdown"
+			],
+			"slug": "jian",
+			"category": [
+				9
+			]
+		},
+		{
+			"show": true,
+			"featured": false,
+			"title": "Professor",
+			"desc": [
+				"为 DeepSeek Harness 开发的学习助手插件。按课程整理讲义和笔记，把提问、推导与复习留在同一个课程会话里。",
+				"读扫描讲义时，可以用本地 OCR 提取文字，再围绕原文逐步追问。复习时可以切换到苏格拉底式提问或考前复习模式，并把整理好的推导编译成 LaTeX 文档。当前为 Apple Silicon Mac 测试版。"
+			],
+			"year": "2026",
+			"preview": "",
+			"code": "https://github.com/undefinedfrancis/dsh-professor-plugin",
+			"thumbnail": "",
+			"images": [],
+			"tech": [
+				"DeepSeek Harness",
+				"macOS",
+				"OCR",
+				"LaTeX"
+			],
+			"slug": "professor",
+			"category": [
+				2
+			]
+		}
 	]
 }

@@ -9,6 +9,7 @@ import Projects from "@/json/data.json";
 import { useLocale } from "@/components/LocaleProvider";
 
 const category = {
+	0: "projects.all",
 	1: "projects.web",
 	2: "projects.ai",
 	9: "projects.other",
@@ -16,7 +17,7 @@ const category = {
 
 export default function Page() {
 	const { t } = useLocale();
-	const [activeCategory, setActiveCategory] = useState(9);
+	const [activeCategory, setActiveCategory] = useState("0");
 	const projects = Projects.Projects.filter((item) => item.show === true);
 
 	useEffect(() => {

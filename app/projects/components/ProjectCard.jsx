@@ -7,10 +7,10 @@ import BlurImage from "@/public/image/placeholder/blur.jpg";
 export default function ProjectCard({ project, index, activeCategory }) {
 	return (
 		<>
-			{project.category.includes(parseInt(activeCategory)) && (
+			{(activeCategory === "0" || project.category.includes(Number(activeCategory))) && (
 				<Link href={`/projects/${project.slug}`} key={index}>
 					<motion.div
-						className="z-10 relative flex justify-center items-start flex-col mb-5 w-full h-auto border border-offwhite/15 bg-nearblack group/tes py-20 px-5 md:py-2 aspect-video"
+						className="z-10 relative flex justify-center items-start flex-col mb-5 w-full h-auto border border-offwhite/15 bg-nearblack group/tes py-20 px-5 md:py-12 min-h-72"
 						initial={{
 							opacity: 0,
 							y: 30,

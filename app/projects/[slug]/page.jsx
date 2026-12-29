@@ -157,14 +157,14 @@ function Page(props) {
 						{data.preview && (
 							<div>
 								<h2 className="font-mono uppercase font-normal text-xs tracking-[0.3em] text-softgray">
-									Preview
+									{t("projects.website")}
 								</h2>
 								<p className="text-xl font-normal mt-2">
 									<a
 										href={data.preview}
 										target="_blank"
 										rel="noopener noreferrer">
-										Preview{" "}
+										{t("projects.visit")}{" "}
 										<FontAwesomeIcon
 											icon={faArrowUpRightFromSquare}
 											className="ml-3"
