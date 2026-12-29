@@ -14,6 +14,13 @@ function groupCourses(courses) {
     if (!groups.has(term.id)) groups.set(term.id, { id: term.id, year: term.year, term: term.name, termZh: term.nameZh, courses: [] });
     groups.get(term.id).courses.push({ ...course, notesUrl: notesByCode.get(course.code) ?? course.notesUrl });
   }
+  // This term is maintained locally until it is available in the content source.
+  const spring = localTerms.find(term => term.id === "2026-27-term-2");
+  if (spring) {
+    const existing = groups.get(spring.id);
+    if (!existing) groups.set(spring.id, spring);
+    else existing.courses.push(...spring.courses.filter(c => !existing.courses.some(row => row.code === c.code)));
+  }
   return [...groups.values()];
 }
 
