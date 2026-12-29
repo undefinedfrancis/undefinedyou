@@ -1,4 +1,5 @@
 "use client";
+import { localizeProject } from "@/lib/project-copy";
 import { useState, useEffect, use, useCallback } from "react";
 import { motion } from "framer-motion";
 import jsonData from "@/json/data.json";
@@ -79,8 +80,8 @@ function ScrollDownButton() {
 
 function Page(props) {
     const params = use(props.params);
-		const { t } = useLocale();
-    const [data, setData] = useState(null);
+		const { t, locale } = useLocale();
+    const [rawProject, setData] = useState(null);
     useEffect(() => {
 		const selectedData = jsonData.Projects.find(
 			(item) => item.slug === params.slug
@@ -92,13 +93,18 @@ function Page(props) {
 		}
 	}, [params.slug]);
 
-    if (data === "404") {
+    const data = rawProject && rawProject !== "404" ? localizeProject(rawProject, locale) : null;
+    useEffect(() => {
+      if (data?.title) document.title = data.title;
+    }, [data?.title]);
+
+    if (rawProject === "404") {
 		return (
 			<>
 				<NotFound />
 			</>
 		);
-	} else if (!data) {
+	} else if (!rawProject) {
 		return (
 			<div className="relative min-h-screen w-full  gap-4 p-10 flex justify-center items-center flex-col mb-10 ">
 				<div className="min-h-screen flex justify-center items-center w-full">

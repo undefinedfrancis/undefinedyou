@@ -1,4 +1,5 @@
 "use client";
+import { localizeProject } from "@/lib/project-copy";
 import { motion } from "framer-motion";
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -9,8 +10,8 @@ import Link from "next/link";
 import { useLocale } from "@/components/LocaleProvider";
 
 export default function Page() {
-	const { t } = useLocale();
-	const projects = Projects.Projects;
+	const { t, locale } = useLocale();
+	const projects = Projects.Projects.map(p => localizeProject(p, locale));
 	return (
 		<>
 			<main className="overflow-hidden bg-charcoal text-offwhite min-h-screen">
@@ -55,7 +56,7 @@ export default function Page() {
 									{project.code && (
 										<a
 											href={project.code}
-											title="Link to GitHub"
+											title={t("projects.repository")}
 											target="_blank"
 											rel="noopener noreferrer">
 											<FontAwesomeIcon icon={faGithub} className="text-xl" />
@@ -64,7 +65,7 @@ export default function Page() {
 									{project.preview && (
 										<a
 											href={project.preview}
-											title="Link to project preview"
+											title={t("projects.visit")}
 											target="_blank"
 											rel="noopener noreferrer">
 											<FontAwesomeIcon

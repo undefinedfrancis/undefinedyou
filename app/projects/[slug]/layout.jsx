@@ -1,3 +1,4 @@
+import { localizeProject } from "@/lib/project-copy";
 import jsonData from "@/json/data.json";
 
 export async function generateMetadata({ params }) {
@@ -8,9 +9,10 @@ export async function generateMetadata({ params }) {
 		return { title: "Not Found" };
 	}
 
+	const copy = localizeProject(project, "en");
 	return {
-		title: project.title,
-		description: project.desc[0]?.slice(0, 160),
+		title: copy.title,
+		description: copy.desc[0]?.slice(0, 160),
 	};
 }
 

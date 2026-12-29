@@ -1,4 +1,5 @@
 "use client";
+import { localizeProject } from "@/lib/project-copy";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -16,9 +17,9 @@ const category = {
 };
 
 export default function Page() {
-	const { t } = useLocale();
+	const { t, locale } = useLocale();
 	const [activeCategory, setActiveCategory] = useState("0");
-	const projects = Projects.Projects.filter((item) => item.show === true);
+	const projects = Projects.Projects.filter((item) => item.show === true).map(p => localizeProject(p, locale));
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
@@ -88,7 +89,7 @@ export default function Page() {
 					whileInView={{ opacity: 1 }}
 					className="flex justify-center items-center flex-col my-10">
 					<Button variation="light">
-						<Link href="projects/archive">View In Archive</Link>
+						<Link href="projects/archive">{t("projects.viewArchive")}</Link>
 					</Button>
 				</motion.div>
 			</main>

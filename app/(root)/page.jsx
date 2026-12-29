@@ -1,5 +1,6 @@
 "use client";
 
+import { localizeProject } from "@/lib/project-copy";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FullPageWrapper, Section, useFullPage } from "@alvalens/react-fullpage-snap";
@@ -26,8 +27,8 @@ function ScrollIndicator() {
 }
 
 export default function HomePage() {
-	const { t } = useLocale();
-	const featuredProjects = projects.Projects.filter((project) => project.show && project.featured).slice(0, 2);
+	const { t, locale } = useLocale();
+	const featuredProjects = projects.Projects.filter((project) => project.show && project.featured).slice(0, 2).map(p => localizeProject(p, locale));
 
 	return (
 		<FullPageWrapper className="bg-cream">
